@@ -1,0 +1,26 @@
+WINDOWS NETWORK NOTES
+
+The DNS errors in the supplied log (getaddrinfo failed) mean Windows could not
+resolve the remote hostnames. The application cannot repair an unavailable DNS
+or internet route by changing Python code alone.
+
+1. Run run_windows.bat.
+2. If Windows has a working system proxy, leave the proxy prompt blank.
+3. Otherwise enter a proxy URL supplied by your own trusted proxy provider.
+   Examples:
+     http://127.0.0.1:7890
+     socks5h://127.0.0.1:1080
+4. If the proxy app runs on another local port, use that exact port.
+5. Do not use random free public proxies. They are unreliable and can expose
+   searches, cookies, and credentials.
+6. CurseForge needs CURSEFORGE_API_KEY. Add it to the environment before launch:
+     set CURSEFORGE_API_KEY=your_key
+   Then start run_windows.bat from the same CMD window.
+
+The app now checks app-level proxy settings, standard proxy environment
+variables, and Windows/system proxy settings. It also retries transient HTTP
+429/5xx responses for common JSON/XML sources.
+
+Aparat's public endpoints can change or block automated requests. If its API
+returns no video records even with working internet/proxy, this is an upstream
+API compatibility issue rather than a local DNS issue.

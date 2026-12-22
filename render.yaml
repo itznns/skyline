@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: research-engine-public
+    runtime: python
+    buildCommand: pip install -r requirements.txt && curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/opt/render/project/.deno sh
+    startCommand: export PATH=/opt/render/project/.deno/bin:$PATH && gunicorn app:app --workers 2 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: YOUTUBE_PROXY
+        sync: false
+      - key: OUTBOUND_PROXY
+        sync: false
+      - key: YOUTUBE_COOKIES_FILE
+        sync: false
+      - key: CURSEFORGE_API_KEY
+        sync: false
